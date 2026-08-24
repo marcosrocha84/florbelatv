@@ -207,6 +207,29 @@
   #sobre p{color:var(--text-muted); max-width:520px;}
   #sobre p + p{margin-top:16px;}
 
+  /* ---------- PERSONAGEM (Battle.net API) ---------- */
+  #personagem .grid{display:grid; grid-template-columns:0.85fr 1.15fr; gap:64px; align-items:center;}
+  .character-visual{position:relative; max-width:340px; margin:0 auto;}
+  .character-fullbody{
+    width:100%; height:auto; min-height:280px; display:block;
+    background:linear-gradient(180deg, rgba(232,163,192,0.08), rgba(169,136,214,0.08));
+    border-radius:var(--radius);
+  }
+  .character-portrait{
+    position:absolute; left:-12px; bottom:-12px; width:88px; height:88px; border-radius:50%;
+    border:3px solid var(--gold); object-fit:cover; background:var(--bg-panel);
+    transition:border-color .3s;
+  }
+  #personagem.faction-horde .character-portrait{border-color:#c1272d;}
+  #personagem.faction-alliance .character-portrait{border-color:#3b82c4;}
+  .character-stats h3{font-size:1.1rem; color:var(--sakura-soft); margin-bottom:16px; letter-spacing:0.02em;}
+  #personagem .unavailable-note{
+    display:none; color:var(--text-muted); font-size:0.9rem; border:1px dashed var(--line);
+    border-radius:var(--radius); padding:20px 24px;
+  }
+  #personagem.unavailable .grid{display:none;}
+  #personagem.unavailable .unavailable-note{display:block;}
+
   /* ---------- TRAJETÓRIA (timeline real) ---------- */
   #trajetoria{
     background-image:linear-gradient(180deg, rgba(26,16,36,0.86), rgba(26,16,36,0.93)), url('assets/fundo1.jpg');
@@ -383,6 +406,7 @@
     .navlinks{display:none;}
     .nav-toggle{display:flex;}
     #sobre .grid{grid-template-columns:1fr;}
+    #personagem .grid{grid-template-columns:1fr;}
     .setup-grid{grid-template-columns:1fr;}
     .gallery-grid{grid-template-columns:repeat(2,1fr);}
     .social-grid{grid-template-columns:1fr;}
@@ -491,6 +515,39 @@
         <p>Me chamo Camila, mas sou conhecida na comunidade gamer como "Florbela" — o nome da minha personagem em World of Warcraft, uma elfa noturna druidesa.</p>
         <p>Crio conteúdo para World of Warcraft desde 2013. Na vida real, sou professora de Artes em escola pública — a mesma sensibilidade que uso em sala de aula é o que dá vida aos meus vídeos, lives e à comunidade que construí em torno da Florbela.</p>
       </div>
+    </div>
+  </section>
+
+  <!-- PERSONAGEM (Battle.net API) -->
+  <section id="personagem">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="divider"></div>
+        <span class="eyebrow">Ficha de personagem</span>
+        <h2>Florbela em Azeroth</h2>
+      </div>
+
+      <div class="grid reveal">
+        <div class="character-visual">
+          <img id="charFullBody" class="character-fullbody" alt="Corpo inteiro da personagem Florbela">
+          <img id="charPortrait" class="character-portrait" alt="Retrato da personagem Florbela">
+        </div>
+        <div class="character-stats setup-card">
+          <h3>Ficha</h3>
+          <ul>
+            <li><span>Nome</span><b id="charName">—</b></li>
+            <li><span>Reino</span><b id="charRealm">—</b></li>
+            <li><span>Nível</span><b id="charLevel">—</b></li>
+            <li><span>Facção</span><b id="charFaction">—</b></li>
+            <li><span>Raça</span><b id="charRace">—</b></li>
+            <li><span>Classe</span><b id="charClass">—</b></li>
+            <li><span>Especialização</span><b id="charSpec">—</b></li>
+            <li><span>Guilda</span><b id="charGuild">—</b></li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="unavailable-note">A ficha da personagem está temporariamente indisponível. Tente novamente mais tarde.</p>
     </div>
   </section>
 
@@ -919,6 +976,40 @@
 
   pollTwitchStatus();
   setInterval(pollTwitchStatus, 45000);
+
+  // ficha da personagem (Battle.net API), via Netlify Function
+  async function loadCharacter(){
+    const card = document.getElementById('personagem');
+    try {
+      const res = await fetch('/.netlify/functions/wow-character');
+      const data = await res.json();
+
+      if(!res.ok || !data.available){
+        card.classList.add('unavailable');
+        return;
+      }
+
+      document.getElementById('charFullBody').src = data.fullBodyUrl || '';
+      document.getElementById('charPortrait').src = data.portraitUrl || '';
+      document.getElementById('charName').textContent = data.name || '—';
+      document.getElementById('charRealm').textContent = data.realm || '—';
+      document.getElementById('charLevel').textContent = data.level || '—';
+      document.getElementById('charFaction').textContent = data.faction || '—';
+      document.getElementById('charRace').textContent = data.race || '—';
+      document.getElementById('charClass').textContent = data.class || '—';
+      document.getElementById('charSpec').textContent = data.spec || '—';
+      document.getElementById('charGuild').textContent = data.guild || 'Sem guilda';
+
+      if(data.factionType === 'HORDE'){
+        card.classList.add('faction-horde');
+      } else if(data.factionType === 'ALLIANCE'){
+        card.classList.add('faction-alliance');
+      }
+    } catch(err){
+      card.classList.add('unavailable');
+    }
+  }
+  loadCharacter();
 </script>
 
 </body>

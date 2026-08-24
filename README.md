@@ -60,6 +60,33 @@ O badge `.nav-live` no cabeçalho consulta uma Netlify Function (`netlify/functi
 4. Rode `netlify dev` — isso sobe o site estático junto com as Functions em `http://localhost:8888`, com `/.netlify/functions/twitch-status` funcionando de verdade
 5. Abra o site local e veja o badge mudar quando o canal estiver ao vivo (ou force um teste ficando ao vivo na Twitch)
 
+## Ficha de personagem (integração com a Battle.net API)
+
+A seção "Florbela em Azeroth" consulta uma Netlify Function (`netlify/functions/wow-character.js`) que busca o perfil do personagem na Battle.net API (nome, facção, raça, classe, especialização, guilda, portrait e render de corpo inteiro). O Client Secret da Blizzard também fica só do lado do servidor, nunca no front-end.
+
+### 1. Criar o app no Battle.net
+
+1. Acesse [develop.battle.net/access/clients](https://develop.battle.net/access/clients) logado com a conta Blizzard
+2. Clique em **Create Client**
+3. Preencha nome e descrição (uso interno, tipo "Site florbelatv — ficha de personagem"); em **Redirect URIs** pode usar a mesma URL do site (esse campo também não é usado, já que a function usa o fluxo *Client Credentials*)
+4. Depois de criado, copie o **Client ID** e o **Client Secret**
+
+### 2. Configurar as variáveis de ambiente no Netlify
+
+Em **Site settings** → **Environment variables**, adicione:
+- `BLIZZARD_CLIENT_ID`
+- `BLIZZARD_CLIENT_SECRET`
+- `WOW_REGION` = `us` (região onde o reino está hospedado)
+- `WOW_REALM_SLUG` = `goldrinn`
+- `WOW_CHARACTER_NAME` = `florbela`
+- `WOW_LOCALE` = `pt_BR` (opcional — já é o padrão)
+
+Depois, faça um novo deploy pra elas passarem a valer.
+
+### 3. Testar localmente
+
+Mesmo fluxo do status da Twitch: `netlify link`, `netlify env:pull` (ou preencher o `.env` manualmente a partir do `.env.example`) e `netlify dev`. Se a ficha não aparecer, a seção "Florbela em Azeroth" some sozinha (fica com `display:none` no lugar de mostrar dado quebrado) — nesse caso confira os logs da function no terminal do `netlify dev`.
+
 ## Stack
 
-HTML/CSS/JS puro, sem build step. Fontes via Google Fonts (Cormorant Garamond + Karla). Uma Netlify Function (Node, sem dependências externas) faz o proxy seguro com a API da Twitch.
+HTML/CSS/JS puro, sem build step. Fontes via Google Fonts (Cormorant Garamond + Karla). Netlify Functions (Node, sem dependências externas) fazem o proxy seguro com as APIs da Twitch e da Battle.net.
