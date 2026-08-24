@@ -208,26 +208,22 @@
   #sobre p + p{margin-top:16px;}
 
   /* ---------- PERSONAGEM (Battle.net API) ---------- */
-  #personagem .grid{display:grid; grid-template-columns:0.85fr 1.15fr; gap:64px; align-items:center;}
-  .character-visual{position:relative; max-width:340px; margin:0 auto;}
-  .character-fullbody{
-    width:100%; height:auto; min-height:280px; display:block;
+  .character-card{max-width:380px; margin:0 auto; text-align:center;}
+  .character-visual{
+    border-radius:50%; overflow:hidden; border:5px solid var(--line);
+    width:140px; height:140px; margin:0 auto 20px; position:relative;
     background:linear-gradient(180deg, rgba(232,163,192,0.08), rgba(169,136,214,0.08));
-    border-radius:var(--radius);
-  }
-  .character-portrait{
-    position:absolute; left:-12px; bottom:-12px; width:88px; height:88px; border-radius:50%;
-    border:3px solid var(--gold); object-fit:cover; background:var(--bg-panel);
     transition:border-color .3s;
   }
-  #personagem.faction-horde .character-portrait{border-color:#c1272d;}
-  #personagem.faction-alliance .character-portrait{border-color:#3b82c4;}
-  .character-stats h3{font-size:1.1rem; color:var(--sakura-soft); margin-bottom:16px; letter-spacing:0.02em;}
+  .character-portrait{width:100%; height:100%; object-fit:cover;}
+  #personagem.faction-horde .character-visual{border-color:#c1272d;}
+  #personagem.faction-alliance .character-visual{border-color:#3b82c4;}
+  .character-card h3{font-size:1.1rem; color:var(--sakura-soft); margin-bottom:16px; letter-spacing:0.02em;}
   #personagem .unavailable-note{
     display:none; color:var(--text-muted); font-size:0.9rem; border:1px dashed var(--line);
     border-radius:var(--radius); padding:20px 24px;
   }
-  #personagem.unavailable .grid{display:none;}
+  #personagem.unavailable .character-card{display:none;}
   #personagem.unavailable .unavailable-note{display:block;}
 
   /* ---------- TRAJETÓRIA (timeline real) ---------- */
@@ -406,7 +402,6 @@
     .navlinks{display:none;}
     .nav-toggle{display:flex;}
     #sobre .grid{grid-template-columns:1fr;}
-    #personagem .grid{grid-template-columns:1fr;}
     .setup-grid{grid-template-columns:1fr;}
     .gallery-grid{grid-template-columns:repeat(2,1fr);}
     .social-grid{grid-template-columns:1fr;}
@@ -527,24 +522,21 @@
         <h2>Florbela em Azeroth</h2>
       </div>
 
-      <div class="grid reveal">
+      <div class="character-card setup-card reveal">
         <div class="character-visual">
-          <img id="charFullBody" class="character-fullbody" alt="Corpo inteiro da personagem Florbela">
           <img id="charPortrait" class="character-portrait" alt="Retrato da personagem Florbela">
         </div>
-        <div class="character-stats setup-card">
-          <h3>Ficha</h3>
-          <ul>
-            <li><span>Nome</span><b id="charName">—</b></li>
-            <li><span>Reino</span><b id="charRealm">—</b></li>
-            <li><span>Nível</span><b id="charLevel">—</b></li>
-            <li><span>Facção</span><b id="charFaction">—</b></li>
-            <li><span>Raça</span><b id="charRace">—</b></li>
-            <li><span>Classe</span><b id="charClass">—</b></li>
-            <li><span>Especialização</span><b id="charSpec">—</b></li>
-            <li><span>Guilda</span><b id="charGuild">—</b></li>
-          </ul>
-        </div>
+        <h3>Ficha</h3>
+        <ul>
+          <li><span>Nome</span><b id="charName">—</b></li>
+          <li><span>Reino</span><b id="charRealm">—</b></li>
+          <li><span>Nível</span><b id="charLevel">—</b></li>
+          <li><span>Facção</span><b id="charFaction">—</b></li>
+          <li><span>Raça</span><b id="charRace">—</b></li>
+          <li><span>Classe</span><b id="charClass">—</b></li>
+          <li><span>Especialização</span><b id="charSpec">—</b></li>
+          <li><span>Guilda</span><b id="charGuild">—</b></li>
+        </ul>
       </div>
 
       <p class="unavailable-note">A ficha da personagem está temporariamente indisponível. Tente novamente mais tarde.</p>
@@ -989,7 +981,6 @@
         return;
       }
 
-      document.getElementById('charFullBody').src = data.fullBodyUrl || '';
       document.getElementById('charPortrait').src = data.portraitUrl || '';
       document.getElementById('charName').textContent = data.name || '—';
       document.getElementById('charRealm').textContent = data.realm || '—';

@@ -101,7 +101,6 @@ exports.handler = async function () {
         guild: profile.guild && profile.guild.name,
         realm: profile.realm && profile.realm.name,
         portraitUrl: pickMedia(media.assets, 'avatar') || pickMedia(media.assets, 'inset'),
-        fullBodyUrl: pickMedia(media.assets, 'main-raw') || pickMedia(media.assets, 'main'),
       }),
     };
   } catch (err) {
