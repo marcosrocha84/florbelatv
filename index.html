@@ -28,7 +28,6 @@
     --text-muted:#bba9c6;
     --line:rgba(232,163,192,0.22);
     --radius:3px;
-    --banner-h:52px;
   }
 
   *{box-sizing:border-box; margin:0; padding:0;}
@@ -71,29 +70,11 @@
     .reveal{opacity:1; transform:none; transition:none;}
   }
 
-  /* ---------- BANNER PROMOCIONAL (BlizzCon) ---------- */
-  .promo-banner{
-    position:fixed; top:0; left:0; right:0; z-index:60; min-height:var(--banner-h);
-    background:linear-gradient(120deg, var(--sakura), var(--lilac)); color:#1a1024;
-    display:flex; align-items:center; justify-content:center; gap:14px; flex-wrap:wrap;
-    padding:10px 44px; font-size:0.85rem; font-weight:600; text-align:center;
-  }
-  .promo-banner a{text-decoration:underline; text-underline-offset:2px;}
-  .promo-close{
-    position:absolute; right:12px; top:50%; transform:translateY(-50%);
-    background:none; border:none; color:#1a1024; font-size:1.2rem; line-height:1;
-    cursor:pointer; padding:6px; opacity:0.75;
-  }
-  .promo-close:hover{opacity:1;}
-  html.no-banner .promo-banner{display:none;}
-  html.no-banner header{top:0;}
-  html.no-banner .hero{padding-top:110px;}
-
   /* ---------- NAV ---------- */
   header{
-    position:fixed; top:var(--banner-h); left:0; right:0; z-index:50;
+    position:fixed; top:0; left:0; right:0; z-index:50;
     background:linear-gradient(to bottom, rgba(26,16,36,0.95), rgba(26,16,36,0));
-    padding:20px 0 40px; transition:top .25s ease;
+    padding:20px 0 40px;
   }
   nav.wrap{display:flex; justify-content:space-between; align-items:center;}
   .brand{display:flex; align-items:center; gap:10px; font-weight:700; font-size:1.5rem; letter-spacing:0.02em; color:var(--sakura-soft);}
@@ -129,7 +110,7 @@
   /* ---------- HERO ---------- */
   .hero{
     min-height:60vh; display:flex; flex-direction:column; justify-content:center; position:relative;
-    padding-top:calc(110px + var(--banner-h)); transition:padding-top .25s ease;
+    padding-top:110px;
     background-image:linear-gradient(180deg, rgba(26,16,36,0.86), rgba(26,16,36,0.93)), url('assets/fundo.png');
     background-size:cover; background-position:center; background-repeat:no-repeat;
   }
@@ -344,6 +325,24 @@
   .blizzcon-mechanic a{color:var(--gold); text-decoration:underline; text-underline-offset:2px;}
   .blizzcon-mechanic a:hover{color:var(--sakura-soft);}
   #blizzcon .timeline{margin-bottom:40px;}
+
+  /* vencedores do concurso */
+  .winners-box{flex-direction:column; align-items:flex-start; gap:24px; margin-bottom:40px;}
+  .winners-grid{display:grid; grid-template-columns:repeat(2, minmax(0, 300px)); gap:24px;}
+  .winner-card{
+    border:1px solid var(--line); border-radius:var(--radius); overflow:hidden;
+    background:rgba(36,24,50,0.4); transition:transform .25s, border-color .25s;
+  }
+  .winner-card:hover{transform:translateY(-4px); border-color:var(--gold);}
+  .winner-card a{display:block; aspect-ratio:4/5; overflow:hidden;}
+  .winner-card img{width:100%; height:100%; object-fit:cover;}
+  .winner-card figcaption{padding:16px 20px;}
+  .winner-card .winner-name{font-family:'Cormorant Garamond',serif; font-size:1.35rem; font-weight:700; color:var(--sakura-soft);}
+  .winner-card .winner-prize{font-size:0.88rem; color:var(--text-muted);}
+  .support-box p.winners-note{font-size:0.8rem; font-style:italic; max-width:none; opacity:0.85;}
+  @media (prefers-reduced-motion: reduce){
+    .winner-card, .winner-card:hover{transition:none; transform:none;}
+  }
   .tl-head{display:flex; align-items:center; gap:12px;}
   .tl-icon{
     width:45px; height:45px; border-radius:50%; display:flex; align-items:center; justify-content:center;
@@ -408,26 +407,12 @@
     .agenda-grid{grid-template-columns:1fr;}
     .extension-grid{grid-template-columns:1fr;}
     .hero-avatar{width:46px; height:46px;}
-    :root{--banner-h:76px;}
-    .promo-banner{padding:10px 40px; font-size:0.78rem;}
   }
 
   :focus-visible{outline:2px solid var(--gold); outline-offset:3px;}
 </style>
 </head>
 <body>
-
-<script>
-  // roda antes da pintura pra evitar "flash" do banner já dispensado antes
-  if (localStorage.getItem('blizzconBannerDismissed')) {
-    document.documentElement.classList.add('no-banner');
-  }
-</script>
-
-<div class="promo-banner" id="promoBanner">
-  <span>🌸 Ajude a Florbela a realizar o sonho de ir na <strong>BlizzCon 2026</strong> — cada R$10 doados concorre a prêmios! <a href="#blizzcon">Saiba mais →</a></span>
-  <button type="button" class="promo-close" id="promoClose" aria-label="Fechar aviso">&times;</button>
-</div>
 
 <div class="petals" aria-hidden="true"></div>
 
@@ -563,14 +548,34 @@
           <p>Criação da página no Facebook "Alfarrábios de Florbela", pensada como um diário da personagem — que cresceu e virou algo muito maior que um diário.</p>
         </div>
         <div class="tl-item reveal">
-          <div class="tl-year">2018</div>
+          <div class="tl-year">27/09/2018</div>
           <h3>Blizzard Brasil</h3>
-          <p>Primeira participação no canal oficial da Blizzard Brasil, com gameplay da expansão Battle for Azeroth.</p>
+          <p>Primeira participação em live no canal oficial da Blizzard Brasil durante Battle for Azeroth, com Vitor Mantovani "Jiraya" no comando.</p>
         </div>
         <div class="tl-item reveal">
-          <div class="tl-year">2019</div>
+          <div class="tl-year">03/04/2019</div>
           <h3>Role Play (RP)</h3>
-          <p>Realização de evento de RP no canal oficial da Blizzard Brasil junto com Frederico Pelizon e Vitor Mantovani.</p>
+          <p>Participação na primeira live sobre Roleplay no canal oficial da Blizzard Brasil durante Battle for Azeroth, junto com o amigo Frederico Tabela, sob o comando de Vitor Mantovani "Jiraya".</p>
+        </div>
+        <div class="tl-item reveal">
+          <div class="tl-year">15/07/2019</div>
+          <h3>Arte no Warcraft Brasil</h3>
+          <p>Uma arte autoral publicada no Instagram oficial do Warcraft Brasil.</p>
+        </div>
+        <div class="tl-item reveal">
+          <div class="tl-year">Nov–Dez/2023</div>
+          <h3>Concurso de Fanart "Guardiões do Sonho"</h3>
+          <p>Coordenação e divulgação do Concurso de Fanart "Guardiões do Sonho" durante Dragonflight, em parceria com a Warcraft Brasil.</p>
+        </div>
+        <div class="tl-item reveal">
+          <div class="tl-year">10/06/2026</div>
+          <h3>Primeiro #SabadWow</h3>
+          <p>Participação no primeiro #SabadWow com Josie Fonseca durante Midnight, mostrando as moradias dos participantes do chat.</p>
+        </div>
+        <div class="tl-item reveal">
+          <div class="tl-year">29/10/2026</div>
+          <h3>Segundo #SabadWow</h3>
+          <p>Participação no segundo #SabadWow, visitando com Sonic as casas decoradas para a Noturnalia.</p>
         </div>
         <div class="tl-item reveal">
           <div class="tl-year">Hoje</div>
@@ -732,14 +737,6 @@
           <p>Meta final: edição de coleção sorteada entre quem apoiou o projeto.</p>
         </div>
       </div>
-
-      <div class="support-box reveal">
-        <div>
-          <h2>Live Pix</h2>
-          <p>Doe qualquer valor pelo Live Pix pra apoiar a ida da Florbela à BlizzCon e concorrer aos sorteios.</p>
-        </div>
-        <img src="assets/livepix.png" alt="QR Code para doação via Live Pix" class="livepix-qr">
-      </div>
     </div>
   </section>
 
@@ -753,18 +750,31 @@
       </div>
 
       <blockquote class="blizzcon-quote reveal">
-        "Envie uma foto do cantinho mais aconchegante da sua casa no jogo, acompanhada do nome do personagem e do reino. Bora participar! Ishnu-alah"
+        "O desafio era enviar uma foto do cantinho mais aconchegante da sua casa no jogo, acompanhada do nome do personagem e do reino. Obrigada a todos que participaram! Ishnu-alah"
       </blockquote>
 
-      <p class="blizzcon-mechanic reveal">Prazo final pra participar: <b>10/10/2026</b></p>
+      <p class="blizzcon-mechanic reveal">Concurso encerrado em <b>10/10/2026</b></p>
 
-      <div class="support-box reveal">
-        <div>
-          <h2>Premiação</h2>
-          <p>🥇 Camiseta Florbela TV</p>
-          <p>🥈 Caneca "Florbela Visita"</p>
+      <div class="support-box winners-box reveal">
+        <h2>Vencedores</h2>
+        <div class="winners-grid">
+          <figure class="winner-card reveal">
+            <a href="concurso/vencedor-caneca.jpg" class="lightbox-trigger"><img src="concurso/vencedor-caneca.jpg" alt="Yvison segurando a caneca Florbela Visita" width="640" height="800" loading="lazy"></a>
+            <figcaption>
+              <div class="winner-name">🥇 Yvison</div>
+              <div class="winner-prize">Caneca*</div>
+            </figcaption>
+          </figure>
+          <figure class="winner-card reveal">
+            <a href="concurso/vencedora-camiseta.jpg" class="lightbox-trigger"><img src="concurso/vencedora-camiseta.jpg" alt="Fernanda vestindo a camiseta Florbela TV" width="640" height="800" loading="lazy"></a>
+            <figcaption>
+              <div class="winner-name">🥈 Fernanda</div>
+              <div class="winner-prize">Camiseta*</div>
+            </figcaption>
+          </figure>
         </div>
-        <a href="https://orbita.art.br/concurso.html?c=concurso-de-housing-wow-by-florbela" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Participar / Votar</a>
+        <a href="https://orbita.art.br/votacao.html?c=concurso-de-housing-wow-by-florbela" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Ver os cantinhos aconchegantes</a>
+        <p class="winners-note">* Os vencedores combinaram entre si, por livre e espontânea vontade, a troca dos prêmios.</p>
       </div>
 
       <p class="blizzcon-event-link reveal">
@@ -869,15 +879,6 @@
       p.style.animationDelay = (Math.random()*-20) + 's';
       petalField.appendChild(p);
     }
-  }
-
-  // banner promocional (BlizzCon) — fecha e lembra via localStorage
-  const promoClose = document.getElementById('promoClose');
-  if(promoClose){
-    promoClose.addEventListener('click', () => {
-      document.documentElement.classList.add('no-banner');
-      localStorage.setItem('blizzconBannerDismissed', '1');
-    });
   }
 
   // menu mobile
