@@ -8,9 +8,16 @@
 <meta property="og:title" content="Florbela — florbelatv">
 <meta property="og:description" content="Elfa noturna druidesa, criadora de conteúdo de World of Warcraft desde 2013.">
 <meta property="og:type" content="website">
-<!-- TROCAR pela URL final do site -->
-<meta property="og:url" content="https://florbela.example.com">
-<meta property="og:image" content="assets/banner.png">
+<meta property="og:url" content="https://florbelatv.com.br/">
+<meta property="og:site_name" content="florbelatv">
+<meta property="og:locale" content="pt_BR">
+<!-- imagem de compartilhamento 1200x630, recortada da arte do hero (assets/fundo.png) -->
+<meta property="og:image" content="https://florbelatv.com.br/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Florbela, elfa noturna druidesa, escrevendo num livro numa floresta encantada">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://florbelatv.com.br/">
 <link rel="icon" href="assets/avatar.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Karla:wght@400;500;600&display=swap" rel="stylesheet">
@@ -629,9 +636,9 @@
           <p class="character-title" id="charTitle" hidden></p>
           <ul>
             <li><span>Nome</span><b id="charName">—</b></li>
-            <li><span>Reino</span><b id="charRealm">—</b></li>
+            <li><span id="charRealmLabel">Reino</span><b id="charRealm">—</b></li>
             <li><span>Nível</span><b id="charLevel">—</b></li>
-            <li><span>Nível de item</span><b id="charIlvl">—</b></li>
+            <li id="charIlvlRow"><span>Nível de item</span><b id="charIlvl">—</b></li>
             <li><span>Facção</span><b id="charFaction">—</b></li>
             <li><span>Raça</span><b id="charRace">—</b></li>
             <li><span>Classe</span><b id="charClass">—</b></li>
@@ -989,7 +996,6 @@
       <div class="support-box reveal">
         <h2>Nuuvem</h2>
         <p>A Florbela também está na Nuuvem — compre saldo Battle.net, o Brutossauro ou a expansão Midnight parcelado, e apoie o canal a cada compra.</p>
-        <!-- TROCAR pelos links de afiliado reais -->
         <a href="https://click.linksynergy.com/link?id=0jXERu%2fATP8&offerid=1692636.4679621792&type=2&murl=https%3a%2f%2fwww.nuuvem.com%2fbr-pt%2fbundle%2fworld-of-warcraft-midnight-base-edition-blizzard" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Ver na Nuuvem</a>
       </div>
       <br>
@@ -1233,9 +1239,11 @@
     $('charTitle').hidden = !v.title;
 
     $('charName').textContent = v.name || '—';
+    $('charRealmLabel').textContent = v.realmLabel || 'Reino';   // no Forever vira "Ruleset"
     $('charRealm').textContent = v.realm || '—';
     $('charLevel').textContent = v.level || '—';
     $('charIlvl').textContent = v.equippedItemLevel || '—';
+    $('charIlvlRow').hidden = !v.equippedItemLevel;   // o Forever não informa nível de item
     $('charFaction').textContent = v.faction || '—';
     $('charRace').textContent = v.race || '—';
     $('charClass').textContent = v.class || '—';

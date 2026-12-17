@@ -9,24 +9,20 @@ Site estático (HTML/CSS/JS puro), montado a partir do material exportado do pai
 - Imagens reais: avatar, banner de perfil e os 6 painéis do canal (pasta `assets/`)
 - Bloco "Apoie o canal" mencionando Nuuvem e Amazon
 
-## O que ainda falta (procure por `TROCAR` no index.html)
+## O que ainda falta
 
-1. **Link de afiliado da Nuuvem** — hoje o botão "Ver na Nuuvem" está com `href="#"`
-2. **Link de afiliado da Amazon** — não veio uma URL no material, só a menção ao programa
-3. **Agenda de lives** — o material não trouxe dias/horários fixos; a seção está marcada como pendente no site
-4. **Imagem de capa (Open Graph)** — hoje aponta pra `assets/banner.png`; troque se quiser uma arte específica pra compartilhamento
-5. **Confirmar com a Florbela** — tom do texto de bio, e se os 6 painéis da galeria são os que ela gostaria de destacar publicamente
+1. **Agenda de lives** — o material não trouxe dias/horários fixos; a seção está marcada como pendente no site
 
 ## Observação sobre o texto de bio
 
-O material original menciona que ela é mãe e cita nomes e idades dos filhos. Deixei essa parte fora do texto público do site por padrão, já que envolve dados de menores de idade — mantive só "professora de Artes" como toque pessoal. Se ela preferir incluir essa informação do jeito que estava, é só me avisar que eu ajusto.
+O material original menciona que ela é mãe e cita nomes e idades dos filhos. Essa parte ficou fora do texto público do site, já que envolve dados de menores de idade — só "professora de Artes" entrou como toque pessoal. A Florbela aprovou a bio e os painéis da galeria do jeito que estão.
 
 ## Publicar no Netlify
 
 1. Manter `index.html`, `README.md`, `netlify.toml`, a pasta `assets/` e a pasta `netlify/functions/` juntos
 2. Conectar um repositório Git pro deploy automático (necessário pra Netlify Functions funcionarem — o "arrastar pasta" do [app.netlify.com/drop](https://app.netlify.com/drop) não faz deploy de functions)
 3. Configurar as variáveis de ambiente da Twitch (veja a seção abaixo) antes do primeiro deploy
-4. Configurar domínio próprio depois, se quiser
+4. Domínio próprio: o site está em **https://florbelatv.com.br** (as tags de compartilhamento `og:url`, `og:image` e `canonical` no `index.html` já usam esse endereço; se o domínio mudar, atualize-as)
 
 ## Status "ao vivo" (integração com a Twitch)
 
@@ -62,18 +58,21 @@ O badge `.nav-live` no cabeçalho consulta uma Netlify Function (`netlify/functi
 
 ## FlorbelaVerso — fichas de personagem (integração com a Battle.net API)
 
-A seção "FlorbelaVerso" consulta uma Netlify Function (`netlify/functions/wow-character.js`) que busca a personagem em três versões do jogo numa chamada só e mostra uma aba para cada: **Retail**, **Mists of Pandaria Classic**, **Burning Crusade Classic**, **Classic Era**, **Classic Era Hardcore** e **Season of Discovery**. Cada ficha traz nome, reino, nível, nível de item, facção, raça, classe, especialização, guilda, título ativo e o visual (render de corpo inteiro; quando a versão não oferece, usa o retrato). O Client Secret da Blizzard também fica só do lado do servidor, nunca no front-end.
+A seção "FlorbelaVerso" consulta uma Netlify Function (`netlify/functions/wow-character.js`) que busca a personagem em sete versões do jogo numa chamada só e mostra uma aba para cada: **Midnight** (retail; o rótulo da aba é o nome da expansão atual e fica em `getVersions()`), **WoW Forever**, **Mists of Pandaria Classic**, **Burning Crusade Classic**, **Classic Era**, **Classic Era Hardcore** e **Season of Discovery**. Cada ficha traz nome, reino, nível, nível de item, facção, raça, classe, especialização, guilda, título ativo e o visual (render de corpo inteiro; quando a versão não oferece, usa o retrato). O Client Secret da Blizzard também fica só do lado do servidor, nunca no front-end.
 
 | Versão | Namespace da API | Reino padrão |
 |---|---|---|
-| Retail | `profile-us` | Goldrinn (`goldrinn`) |
+| Retail (aba "Midnight") | `profile-us` | Goldrinn (`goldrinn`) |
+| WoW Forever | `profile-forever-us` | sem reino: `florbela-pinhaforte` (ruleset Normal) |
 | MoP Classic | `profile-classic-us` | Pagle (`pagle`) |
 | TBC Classic (Anniversary) | `profile-classicann-us` | Darquimeros (`dreamscythe`) |
 | Classic Era | `profile-classic1x-us` | Bloodsail Buccaneers (`bloodsail-buccaneers`) |
 | Classic Era Hardcore | `profile-classic1x-us` | Defias Pillager (`defias-pillager`) |
 | Season of Discovery | `profile-classic1x-us` | Wild Growth (`wild-growth`) |
 
-Se uma versão não for encontrada, só a aba dela some. **WoW Forever** ainda não entrou: em dez/2026 a API ainda não expõe perfis de personagem do Forever. Quando liberar, é só adicionar uma entrada em `getVersions()` na function.
+Se uma versão não for encontrada, só a aba dela some. Para incluir outra versão, é só adicionar uma entrada em `getVersions()` na function.
+
+**Sobre o WoW Forever:** o Forever não tem reinos. A personagem é identificada por `{nome}-{sobrenome}` num caminho de um segmento só (`/profile/wow/character/florbela-pinhaforte?namespace=profile-forever-us`), e no lugar do reino a ficha mostra o *ruleset*. Esse acesso funciona com o mesmo token do app, mas **não é documentado pela Blizzard** e pode mudar — se parar de responder, só a aba Forever some. O perfil do Forever também não traz especialização ativa nem nível de item: a especialização é calculada pela árvore de talentos com mais pontos, e a linha de nível de item fica escondida.
 
 ### 1. Criar o app no Battle.net
 
@@ -91,7 +90,7 @@ Em **Site settings** → **Environment variables**, adicione:
 - `WOW_REALM_SLUG` = `goldrinn`
 - `WOW_CHARACTER_NAME` = `florbela`
 - `WOW_LOCALE` = `pt_BR` (opcional — já é o padrão)
-- Opcionais, só se a personagem mudar de reino/nome nas versões Classic: `WOW_MOP_REALM_SLUG` (padrão `pagle`), `WOW_MOP_CHARACTER_NAME`, `WOW_TBC_REALM_SLUG` (padrão `dreamscythe`), `WOW_TBC_CHARACTER_NAME`, e o mesmo padrão `WOW_ERA_*`, `WOW_HARDCORE_*` e `WOW_SOD_*`
+- Opcionais, só se a personagem mudar de reino/nome nas versões Classic: `WOW_MOP_REALM_SLUG` (padrão `pagle`), `WOW_MOP_CHARACTER_NAME`, `WOW_TBC_REALM_SLUG` (padrão `dreamscythe`), `WOW_TBC_CHARACTER_NAME`, e o mesmo padrão `WOW_ERA_*`, `WOW_HARDCORE_*` e `WOW_SOD_*`; no Forever, `WOW_FOREVER_CHARACTER` (padrão `florbela-pinhaforte`, no formato `nome-sobrenome`)
 
 Depois, faça um novo deploy pra elas passarem a valer.
 
