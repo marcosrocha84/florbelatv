@@ -60,9 +60,20 @@ O badge `.nav-live` no cabeçalho consulta uma Netlify Function (`netlify/functi
 4. Rode `netlify dev` — isso sobe o site estático junto com as Functions em `http://localhost:8888`, com `/.netlify/functions/twitch-status` funcionando de verdade
 5. Abra o site local e veja o badge mudar quando o canal estiver ao vivo (ou force um teste ficando ao vivo na Twitch)
 
-## Ficha de personagem (integração com a Battle.net API)
+## FlorbelaVerso — fichas de personagem (integração com a Battle.net API)
 
-A seção "Florbela em Azeroth" consulta uma Netlify Function (`netlify/functions/wow-character.js`) que busca o perfil do personagem na Battle.net API (nome, facção, raça, classe, especialização, guilda, portrait e render de corpo inteiro). O Client Secret da Blizzard também fica só do lado do servidor, nunca no front-end.
+A seção "FlorbelaVerso" consulta uma Netlify Function (`netlify/functions/wow-character.js`) que busca a personagem em três versões do jogo numa chamada só e mostra uma aba para cada: **Retail**, **Mists of Pandaria Classic**, **Burning Crusade Classic**, **Classic Era**, **Classic Era Hardcore** e **Season of Discovery**. Cada ficha traz nome, reino, nível, nível de item, facção, raça, classe, especialização, guilda, título ativo e o visual (render de corpo inteiro; quando a versão não oferece, usa o retrato). O Client Secret da Blizzard também fica só do lado do servidor, nunca no front-end.
+
+| Versão | Namespace da API | Reino padrão |
+|---|---|---|
+| Retail | `profile-us` | Goldrinn (`goldrinn`) |
+| MoP Classic | `profile-classic-us` | Pagle (`pagle`) |
+| TBC Classic (Anniversary) | `profile-classicann-us` | Darquimeros (`dreamscythe`) |
+| Classic Era | `profile-classic1x-us` | Bloodsail Buccaneers (`bloodsail-buccaneers`) |
+| Classic Era Hardcore | `profile-classic1x-us` | Defias Pillager (`defias-pillager`) |
+| Season of Discovery | `profile-classic1x-us` | Wild Growth (`wild-growth`) |
+
+Se uma versão não for encontrada, só a aba dela some. **WoW Forever** ainda não entrou: em dez/2026 a API ainda não expõe perfis de personagem do Forever. Quando liberar, é só adicionar uma entrada em `getVersions()` na function.
 
 ### 1. Criar o app no Battle.net
 
@@ -80,12 +91,13 @@ Em **Site settings** → **Environment variables**, adicione:
 - `WOW_REALM_SLUG` = `goldrinn`
 - `WOW_CHARACTER_NAME` = `florbela`
 - `WOW_LOCALE` = `pt_BR` (opcional — já é o padrão)
+- Opcionais, só se a personagem mudar de reino/nome nas versões Classic: `WOW_MOP_REALM_SLUG` (padrão `pagle`), `WOW_MOP_CHARACTER_NAME`, `WOW_TBC_REALM_SLUG` (padrão `dreamscythe`), `WOW_TBC_CHARACTER_NAME`, e o mesmo padrão `WOW_ERA_*`, `WOW_HARDCORE_*` e `WOW_SOD_*`
 
 Depois, faça um novo deploy pra elas passarem a valer.
 
 ### 3. Testar localmente
 
-Mesmo fluxo do status da Twitch: `netlify link`, `netlify env:pull` (ou preencher o `.env` manualmente a partir do `.env.example`) e `netlify dev`. Se a ficha não aparecer, a seção "Florbela em Azeroth" some sozinha (fica com `display:none` no lugar de mostrar dado quebrado) — nesse caso confira os logs da function no terminal do `netlify dev`.
+Mesmo fluxo do status da Twitch: `netlify link`, `netlify env:pull` (ou preencher o `.env` manualmente a partir do `.env.example`) e `netlify dev`. Se nenhuma ficha vier, a seção "FlorbelaVerso" mostra um aviso de indisponível no lugar de dado quebrado — nesse caso confira os logs da function no terminal do `netlify dev`.
 
 ## Stack
 
