@@ -267,18 +267,10 @@
   .tl-item h3{font-size:1.15rem; margin:6px 0 8px; color:var(--text-main);}
   .tl-item p{color:var(--text-muted); max-width:520px; font-size:0.95rem;}
 
-  /* meta batida (marcação manual: adicionar class="tl-item done" no item) */
-  .tl-item.done::before{background:var(--gold); border-color:var(--gold);}
-  .tl-item.done .tl-icon{
-    background:linear-gradient(120deg, var(--gold), var(--sakura)); border-color:var(--gold);
-  }
-  .tl-item.done .tl-icon svg{stroke:#1a1024;}
-  .tl-done-badge{display:none;}
-  .tl-item.done .tl-done-badge{
-    display:inline-flex; align-items:center; gap:4px; padding:3px 10px; border-radius:999px;
-    background:rgba(212,175,106,0.18); border:1px solid var(--gold);
-    color:var(--gold); font-size:0.7rem; font-weight:700; letter-spacing:0.03em; text-transform:uppercase;
-  }
+  /* marco em destaque (ponto dourado): usar class="tl-item tl-highlight" */
+  .tl-item.tl-highlight::before{background:var(--gold); border-color:var(--gold); box-shadow:0 0 0 4px rgba(212,175,106,0.18);}
+  .tl-item p a{color:var(--gold); text-decoration:underline; text-underline-offset:3px;}
+  .tl-item p a:hover{color:var(--sakura-soft);}
 
   /* ---------- SETUP ---------- */
   .setup-grid{display:grid; grid-template-columns:1fr 1fr; gap:26px;}
@@ -303,6 +295,16 @@
   }
   .gallery-grid a:hover{transform:translateY(-4px); border-color:var(--gold);}
   .gallery-grid img{width:100%; height:100%; object-fit:cover;}
+
+  /* lupa no canto das fotos que abrem no lightbox (avisa que dá pra ampliar, inclusive no celular) */
+  a.lightbox-trigger{position:relative;}
+  a.lightbox-trigger::after{
+    content:""; position:absolute; top:10px; right:10px; width:32px; height:32px; border-radius:50%;
+    background:rgba(16,10,24,0.6) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f4c2da' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='M16 16l4.5 4.5M11 8.5v5M8.5 11h5'/%3E%3C/svg%3E") center/18px no-repeat;
+    border:1px solid rgba(244,194,218,0.35); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
+    pointer-events:none; transition:border-color .25s, transform .25s;
+  }
+  a.lightbox-trigger:hover::after{border-color:var(--gold); transform:scale(1.08);}
 
   /* ---------- LIGHTBOX ---------- */
   .lightbox{
@@ -367,7 +369,83 @@
   .blizzcon-mechanic b{color:var(--gold); font-weight:700;}
   .blizzcon-mechanic a{color:var(--gold); text-decoration:underline; text-underline-offset:2px;}
   .blizzcon-mechanic a:hover{color:var(--sakura-soft);}
-  #blizzcon .timeline{margin-bottom:40px;}
+
+  /* agradecimento pós-BlizzCon (fotos/vídeo em assets/blizzcon/) */
+  .bc-thanks{display:grid; grid-template-columns:minmax(0, 360px) 1fr; gap:48px; align-items:center; margin-bottom:56px;}
+  .bc-hero{
+    display:block; aspect-ratio:9/14; border-radius:var(--radius); overflow:hidden; border:1px solid var(--gold);
+    box-shadow:0 18px 50px rgba(0,0,0,0.45); transition:transform .25s;
+  }
+  .bc-hero:hover{transform:translateY(-4px);}
+  .bc-hero img{width:100%; height:100%; object-fit:cover; object-position:50% 40%;}
+  .bc-thanks-text .blizzcon-quote{font-size:1.15rem;}
+  .blizzcon-quote cite{display:block; margin-top:10px; font-family:'Karla',sans-serif; font-style:normal; font-size:0.8rem; color:var(--text-muted);}
+  .bc-thanks-text p{color:var(--text-muted); margin-bottom:16px; max-width:560px;}
+  .bc-thanks-text p b{color:var(--sakura-soft); font-weight:500;}
+  .bc-thanks-text .bc-lead{font-family:'Cormorant Garamond',serif; font-size:1.6rem; line-height:1.3; color:var(--sakura-soft);}
+  .bc-thanks-text .bc-sign{font-family:'Cormorant Garamond',serif; font-style:italic; font-size:1.4rem; color:var(--gold); margin:24px 0 0;}
+  .bc-total{
+    display:flex; align-items:baseline; flex-wrap:wrap; gap:6px 14px; margin:24px 0 8px;
+    padding:14px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); max-width:560px;
+  }
+  .bc-total-value{font-family:'Cormorant Garamond',serif; font-size:2.6rem; font-weight:700; line-height:1; color:var(--gold); font-variant-numeric:lining-nums;}
+  .bc-total-label{font-size:0.95rem; color:var(--text-muted);}
+  .bc-celebrate{display:block; width:fit-content; margin:24px auto 0; border:0; cursor:pointer; font-family:inherit;}
+  .bc-celebrate:active{transform:scale(0.96);}
+  .bc-confetti{position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:90;}
+  .bc-gallery{display:grid; grid-template-columns:repeat(4,1fr); gap:14px;}
+  /* galeria ilustre (apoio excepcional) — mais destaque que o mural */
+  .bc-hall{
+    position:relative; margin-top:56px; padding:44px 44px 48px; text-align:center; overflow:hidden;
+    border:1px solid var(--gold); border-radius:var(--radius);
+    background:radial-gradient(ellipse at top, rgba(212,175,106,0.18), transparent 65%), rgba(36,24,50,0.55);
+    box-shadow:0 0 40px rgba(212,175,106,0.12), inset 0 0 30px rgba(212,175,106,0.06);
+    backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+  }
+  .bc-hall-eyebrow{display:inline-block; font-size:1rem; font-weight:700; letter-spacing:0.24em; text-transform:uppercase; color:var(--gold); margin-bottom:12px;}
+  .bc-hall h3{font-family:'Cormorant Garamond',serif; font-size:2rem; color:var(--sakura-soft); margin-bottom:6px;}
+  .bc-hall-names{list-style:none; margin:-7px 0; padding:0; display:flex; flex-wrap:wrap; justify-content:center; gap:0 14px;}
+  .bc-hall-names li{
+    margin:7px 0;
+    display:inline-flex; align-items:center; gap:10px; padding:12px 24px; border-radius:999px;
+    border:1px solid var(--gold); background:linear-gradient(135deg, rgba(212,175,106,0.22), rgba(201,167,232,0.12));
+    font-family:'Cormorant Garamond',serif; font-size:1.45rem; font-weight:700; color:var(--gold);
+    box-shadow:0 6px 20px rgba(0,0,0,0.25);
+  }
+  .bc-hall-names li::before{content:"✦"; font-size:0.85rem; color:var(--sakura-soft);}
+  .bc-hall-who{display:flex; flex-direction:column; align-items:center; line-height:1.05;}
+  .bc-hall-rel{font-family:'Karla',sans-serif; font-size:0.72rem; font-weight:500; color:var(--sakura-soft); opacity:0.85; letter-spacing:0.04em; margin-top:2px;}
+  /* quebra de linha forçada: 4 nomes em cima, 3 embaixo (no celular quebra naturalmente) */
+  .bc-hall-names li.bc-hall-break{flex-basis:100%; height:0; padding:0; margin:0; border:0; background:none; box-shadow:none;}
+  .bc-hall-names li.bc-hall-break::before{content:none;}
+  .bc-hall + .bc-wall{margin-top:24px;}
+  /* mural com os nomes da camiseta */
+  .bc-wall{
+    margin-top:56px; padding:40px 44px; text-align:center; border:1px solid var(--line); border-radius:var(--radius);
+    background:rgba(36,24,50,0.45); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+  }
+  .bc-wall h3{font-family:'Cormorant Garamond',serif; font-size:1.8rem; color:var(--sakura-soft); margin-bottom:6px;}
+  .bc-wall-sub{color:var(--text-muted); font-size:0.9rem; margin-bottom:28px;}
+  .bc-names{list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; justify-content:center; gap:10px;}
+  .bc-names li{
+    padding:7px 16px; border:1px solid rgba(212,175,106,0.35); border-radius:999px;
+    font-family:'Cormorant Garamond',serif; font-size:1.1rem; font-style:italic; color:var(--text-main);
+    background:rgba(212,175,106,0.06);
+  }
+  .bc-tile{
+    position:relative; margin:0; aspect-ratio:3/4; border-radius:var(--radius); overflow:hidden;
+    border:1px solid var(--line); transition:transform .25s, border-color .25s;
+  }
+  .bc-tile:hover{transform:translateY(-4px); border-color:var(--gold);}
+  .bc-tile a{display:block; width:100%; height:100%;}
+  .bc-tile img, .bc-tile video{width:100%; height:100%; object-fit:cover; display:block;}
+  .bc-tile.bc-video{grid-row:span 2; aspect-ratio:auto;}
+  .bc-tile.bc-video video{position:absolute; inset:0;}
+  .bc-tile figcaption{
+    position:absolute; left:0; right:0; bottom:0; padding:28px 14px 12px; pointer-events:none;
+    background:linear-gradient(180deg, transparent, rgba(16,10,24,0.88));
+    font-size:0.8rem; color:var(--text-main);
+  }
 
   /* vencedores do concurso */
   .winners-box{flex-direction:column; align-items:flex-start; gap:24px; margin-bottom:40px;}
@@ -386,17 +464,10 @@
   @media (prefers-reduced-motion: reduce){
     .winner-card, .winner-card:hover{transition:none; transform:none;}
   }
-  .tl-head{display:flex; align-items:center; gap:12px;}
-  .tl-icon{
-    width:45px; height:45px; border-radius:50%; display:flex; align-items:center; justify-content:center;
-    background:linear-gradient(120deg, rgba(232,163,192,0.18), rgba(169,136,214,0.18));
-    border:1px solid var(--line); flex-shrink:0;
-  }
-  .tl-icon svg{width:24px; height:24px;}
 
   /* ---------- LOJINHA (vitrine manual, produtos da Streamers Club) ---------- */
-  #lojinha .section-head{max-width:none;}
-  #lojinha .section-head h2{text-wrap:balance;}
+  #lojinha .section-head, #blizzcon .section-head, #concurso .section-head{max-width:none;}
+  #lojinha .section-head h2, #blizzcon .section-head h2, #concurso .section-head h2{text-wrap:balance;}
   .shop-perks{display:flex; flex-wrap:wrap; gap:10px; margin:-8px 0 32px;}
   .shop-perk{
     display:inline-flex; align-items:center; gap:6px; padding:6px 14px; border-radius:999px;
@@ -513,6 +584,17 @@
     #sobre .grid{grid-template-columns:1fr;}
     .setup-grid{grid-template-columns:1fr;}
     .gallery-grid{grid-template-columns:repeat(2,1fr);}
+    .bc-thanks{grid-template-columns:1fr; gap:32px;}
+    .bc-hero{max-width:360px; width:100%; margin:0 auto;}
+    .bc-gallery{grid-template-columns:repeat(2,1fr);}
+    .bc-wall{padding:28px 18px;}
+    .bc-hall{padding:32px 18px 36px;}
+    .bc-hall h3{font-size:1.6rem;}
+    .bc-hall-names{gap:0 10px; margin:-5px 0;}
+    .bc-hall-names li{margin:5px 0;}
+    .bc-hall-names li.bc-hall-break{display:none;}
+    .bc-hall-names li{font-size:1.2rem; padding:9px 18px;}
+    .bc-names li{font-size:1rem; padding:6px 12px;}
     .shop-grid{grid-template-columns:repeat(2,1fr); gap:14px;}
     .shop-card-info{padding:12px 14px 16px;}
     .shop-card-name{font-size:1.05rem;}
@@ -696,6 +778,11 @@
           <h3>Primeiro #SabadWow</h3>
           <p>Participação no primeiro #SabadWow com Josie Fonseca durante Midnight, mostrando as moradias dos participantes do chat.</p>
         </div>
+        <div class="tl-item tl-highlight reveal">
+          <div class="tl-year">12–13/09/2026</div>
+          <h3>BlizzCon 2026</h3>
+          <p>Com o apoio da comunidade, foi à BlizzCon 2026 em Anaheim, na Califórnia, levando na camiseta os nomes de quem ajudou a realizar esse sonho. <a href="#blizzcon">Ver o agradecimento →</a></p>
+        </div>
         <div class="tl-item reveal">
           <div class="tl-year">29/10/2026</div>
           <h3>Segundo #SabadWow</h3>
@@ -772,94 +859,125 @@
     <div class="wrap">
       <div class="section-head reveal">
         <div class="divider"></div>
-        <span class="eyebrow">Sonho de Azeroth</span>
-        <h2>Projeto Florbela na BlizzCon 2026</h2>
-        <span class="goal-hit-badge">🎉 6 metas batidas!</span>
+        <span class="eyebrow">Sonho de Azeroth · realizado</span>
+        <h2>Graças a vocês, a Florbela foi à BlizzCon 2026</h2>
+        <span class="goal-hit-badge">💜 Missão cumprida!</span>
       </div>
 
-      <blockquote class="blizzcon-quote reveal">
-        "Acho chique quem decide ir na BlizzCon e tem grana pra ir sem ajuda. Essa pessoa não sou eu — mas quero muito realizar esse sonho."
-      </blockquote>
+      <div class="bc-thanks reveal">
+        <a href="assets/blizzcon/camisa-nomes.jpg" class="bc-hero lightbox-trigger">
+          <img src="assets/blizzcon/camisa-nomes.jpg" alt="Florbela de braços erguidos em frente ao letreiro da BlizzCon, vestindo a camiseta com os nomes dos apoiadores" width="900" height="1600" loading="lazy">
+        </a>
+        <div class="bc-thanks-text">
+          <blockquote class="blizzcon-quote">
+            "Acho chique quem decide ir na BlizzCon e tem grana pra ir sem ajuda. Essa pessoa não sou eu — mas quero muito realizar esse sonho."
+            <cite>— Florbela, ao lançar a campanha</cite>
+          </blockquote>
+          <p class="bc-lead">O sonho virou realidade, e ele tem o nome de cada um de vocês.</p>
+          <p>Quem doou, compartilhou, participou dos sorteios ou torceu nas lives levou a Florbela até Anaheim. E vocês foram junto: os nomes estavam escritos à mão na camiseta <b>"Eu levei a FlorbelaTV à BlizzCon"</b>, que ela vestiu no evento.</p>
+          <!-- BC-TOTAL: valor final da campanha, informado em 18/12/2026 -->
+          <div class="bc-total"><span class="bc-total-value">R$ 2.700</span><span class="bc-total-label">arrecadados por vocês</span></div>
+          <p class="bc-sign">Gostaria de fazer um agradecimento muito especial a minha comunidade! Sem vocês, esse sonho não seria possível! <br>Shaha Lor'ma! 💜</p>
+          <button type="button" class="btn btn-primary bc-celebrate" id="bcCelebrate" aria-live="polite">🎉 Comemore com ela</button>
+        </div>
+      </div>
 
-      <p class="blizzcon-event-link reveal">
-        <a href="https://blizzcon.com/pt-br/event" target="_blank" rel="noopener noreferrer">Saiba mais sobre o evento oficial da Blizzard →</a>
-      </p>
+      <div class="bc-gallery">
+        <figure class="bc-tile bc-video reveal">
+          <video src="assets/blizzcon/chegada.mp4" poster="assets/blizzcon/chegada-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Florbela sorrindo enquanto chega ao Anaheim Convention Center"></video>
+          <figcaption>A chegada ✨</figcaption>
+        </figure>
+        <figure class="bc-tile reveal">
+          <a href="assets/blizzcon/cracha-convention.jpg" class="lightbox-trigger"><img src="assets/blizzcon/cracha-convention-thumb.jpg" alt="Selfie da Florbela com o crachá da BlizzCon em frente ao Anaheim Convention Center" width="540" height="720" loading="lazy"></a>
+          <figcaption>Crachá no peito e vocês na camiseta</figcaption>
+        </figure>
+        <figure class="bc-tile reveal">
+          <a href="assets/blizzcon/estatua-orc.jpg" class="lightbox-trigger"><img src="assets/blizzcon/estatua-orc-thumb.jpg" alt="Florbela ao lado da estátua do orc no campus da Blizzard" width="540" height="720" loading="lazy"></a>
+          <figcaption>Na sede da Blizzard</figcaption>
+        </figure>
+        <figure class="bc-tile reveal">
+          <a href="assets/blizzcon/logo-warcraft.jpg" class="lightbox-trigger"><img src="assets/blizzcon/logo-warcraft-thumb.jpg" alt="Florbela com a camiseta Florbela Visita ao lado do logo do Warcraft" width="540" height="720" loading="lazy"></a>
+          <figcaption>Florbela Visita, edição especial</figcaption>
+        </figure>
+        <figure class="bc-tile reveal">
+          <a href="assets/blizzcon/quadro-warcraft.jpg" class="lightbox-trigger"><img src="assets/blizzcon/quadro-warcraft-thumb.jpg" alt="Selfie da Florbela apontando para um quadro de arte de Warcraft" width="540" height="720" loading="lazy"></a>
+          <figcaption>Azeroth em cada parede</figcaption>
+        </figure>
+        <figure class="bc-tile reveal">
+          <a href="assets/blizzcon/recorte-elfa.jpg" class="lightbox-trigger"><img src="assets/blizzcon/recorte-elfa-thumb.jpg" alt="Selfie da Florbela ao lado de um painel de uma elfa sangrenta" width="540" height="720" loading="lazy"></a>
+          <figcaption>Selfie com uma elfa sangrenta</figcaption>
+        </figure>
+        <figure class="bc-tile reveal">
+          <a href="assets/blizzcon/praca-entardecer.jpg" class="lightbox-trigger"><img src="assets/blizzcon/praca-entardecer-thumb.jpg" alt="Florbela de braços abertos na praça do evento ao entardecer" width="405" height="720" loading="lazy"></a>
+          <figcaption>Fim de tarde em Anaheim</figcaption>
+        </figure>
+      </div>
 
-      <p class="blizzcon-mechanic reveal">Cada <b>R$10 doados no Live Pix</b> vale um número da sorte. Conforme as metas abaixo forem batidas, mais sorteios são desbloqueados. Acompanhe em <a href="https://www.twitch.tv/florbelatv" target="_blank" rel="noopener noreferrer">twitch.tv/florbelatv</a></p>
+      <!-- GALERIA ILUSTRE: quem contribuiu de forma excepcional para a ida à BlizzCon (lista enviada em 18/12/2026) -->
+      <div class="bc-hall reveal">
+        <span class="bc-hall-eyebrow">✦ Galeria Ilustre ✦</span>
+        <h3>Quem foi além para esse sonho acontecer</h3>
+        <p class="bc-wall-sub">Um agradecimento especial a quem contribuiu de forma excepcional para a ida à BlizzCon</p>
+        <ul class="bc-hall-names">
+          <li><span class="bc-hall-who">Sergio <span class="bc-hall-rel">pai</span></span></li>
+          <li><span class="bc-hall-who">Pipo <span class="bc-hall-rel">marido</span></span></li>
+          <li><span class="bc-hall-who">P. <span class="bc-hall-rel">filho</span></span></li>
+          <li>Dornaa</li>
+          <li class="bc-hall-break" aria-hidden="true"></li>
+          <li>Josie Fonseca</li>
+          <li>Dethow</li>
+          <li>Leo Colpas</li>
+        </ul>
+      </div>
 
-      <div class="timeline reveal">
-        <div class="tl-item done">
-          <div class="tl-head">
-            <span class="tl-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#f4c2da" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h13v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V5z"/><path d="M16 8h2a3 3 0 0 1 0 6h-2"/></svg></span>
-            <div class="tl-year">R$ 350</div>
-            <span class="tl-done-badge">✓ Meta batida</span>
-          </div>
-          <h3>Caneca "Florbela Visita"</h3>
-          <p>Sorteio de uma caneca exclusiva entre quem já doou.</p>
-        </div>
-        <div class="tl-item done">
-          <div class="tl-head">
-            <span class="tl-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#f4c2da" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg></span>
-            <div class="tl-year">R$ 700</div>
-            <span class="tl-done-badge">✓ Meta batida</span>
-          </div>
-          <h3>Desenho da Josie</h3>
-          <p>Um desenho de um personagem famoso do WoW, feito pela Josie.</p>
-        </div>
-        <div class="tl-item done">
-          <div class="tl-head">
-            <span class="tl-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#f4c2da" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.3c2.6 0 4.7-2.1 4.7-4.7C22 6.1 17.5 2 12 2z"/><circle cx="6.5" cy="11.5" r="1.3" fill="#f4c2da" stroke="none"/><circle cx="9.5" cy="7.5" r="1.3" fill="#f4c2da" stroke="none"/><circle cx="14.5" cy="7.5" r="1.3" fill="#f4c2da" stroke="none"/><circle cx="17.5" cy="11.5" r="1.3" fill="#f4c2da" stroke="none"/></svg></span>
-            <div class="tl-year">R$ 1.050</div>
-            <span class="tl-done-badge">✓ Meta batida</span>
-          </div>
-          <h3>Retrato em aquarela</h3>
-          <p>Um retrato do seu personagem, pintado à mão pela própria Florbela.</p>
-        </div>
-        <div class="tl-item done">
-          <div class="tl-head">
-            <span class="tl-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#f4c2da" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h13v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V5z"/><path d="M16 8h2a3 3 0 0 1 0 6h-2"/></svg></span>
-            <div class="tl-year">R$ 1.400</div>
-            <span class="tl-done-badge">✓ Meta batida</span>
-          </div>
-          <h3>Segunda caneca "Florbela Visita"</h3>
-          <p>Mais uma caneca exclusiva sorteada entre os apoiadores.</p>
-        </div>
-        <div class="tl-item done">
-          <div class="tl-head">
-            <span class="tl-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#f4c2da" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg></span>
-            <div class="tl-year">R$ 1.750</div>
-            <span class="tl-done-badge">✓ Meta batida</span>
-          </div>
-          <h3>Segundo desenho da Josie</h3>
-          <p>Outro desenho de personagem famoso do WoW, feito pela Josie.</p>
-        </div>
-        <div class="tl-item done">
-          <div class="tl-head">
-            <span class="tl-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#f4c2da" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L21 9L17 22H7L3 9Z"/><path d="M3 9H21"/><path d="M12 2L7 22"/><path d="M12 2L17 22"/></svg></span>
-            <div class="tl-year">R$ 2.100</div>
-            <span class="tl-done-badge">✓ Meta batida</span>
-          </div>
-          <h3>Revista WoW Decor</h3>
-          <p>Uma revista exclusiva sorteada entre os apoiadores.</p>
-        </div>
-        <div class="tl-item">
-          <div class="tl-head">
-            <span class="tl-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#f4c2da" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
-            <div class="tl-year">R$ 2.500</div>
-            <span class="tl-done-badge">✓ Meta batida</span>
-          </div>
-          <h3>Mesa de RPG D&D x Warcraft</h3>
-          <p>Mesa especial em live, mestrada pela Josie, pros apoiadores.</p>          
-        </div>
-        <div class="tl-item">
-          <div class="tl-head">
-            <span class="tl-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#f4c2da" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="1"/><path d="M3 12h18"/><path d="M12 8v13"/><path d="M12 8c-1.5-4-6-4-6-1 0 1.5 2 1 6 1zm0 0c1.5-4 6-4 6-1 0 1.5-2 1-6 1z"/></svg></span>
-            <div class="tl-year">R$ 3.000</div>
-            <span class="tl-done-badge">✓ Meta batida</span>
-          </div>
-          <h3>Funko Pop Illidan #14</h3>
-          <p>Meta final: edição de coleção sorteada entre quem apoiou o projeto.</p>
-        </div>
+      <!-- BC-MURAL: nomes da camiseta "Eu levei a FlorbelaTV à BlizzCon", na ordem enviada em 18/12/2026 -->
+      <div class="bc-wall reveal">
+        <h3>Quem levou a Florbela à BlizzCon</h3>
+        <p class="bc-wall-sub">Os nomes que foram com ela na camiseta, um por um 💜</p>
+        <ul class="bc-names">
+          <li>Vini Cabral</li>
+          <li>Saiden</li>
+          <li>Suffyrin</li>
+          <li>4ss3mbly</li>
+          <li>Hancalimon</li>
+          <li>Erlong</li>
+          <li>Paulladino</li>
+          <li>Afonsinha</li>
+          <li>Phreatore</li>
+          <li>Miryall</li>
+          <li>Tio-K</li>
+          <li>Cau</li>
+          <li>Tiffin</li>
+          <li>Scare</li>
+          <li>GreenEye</li>
+          <li>Drakko</li>
+          <li>Nani</li>
+          <li>Crongi</li>
+          <li>Lucas Castro</li>
+          <li>Daniel Jorel</li>
+          <li>Balinesa</li>
+          <li>Eli</li>
+          <li>Alex Teobaldo</li>
+          <li>Shaoskara</li>
+          <li>LuaTheBee</li>
+          <li>Massafera</li>
+          <li>Fehryuuki</li>
+          <li>O Triarborium</li>
+          <li>Jorge Andros</li>
+          <li>Leo Colpas</li>
+          <li>Krulmon</li>
+          <li>Kouta</li>
+          <li>Konamy</li>
+          <li>Gnomo Bêbado</li>
+          <li>Kaellthalas</li>
+          <li>Anritsa</li>
+          <li>Higor Gazolla</li>
+          <li>Kiki</li>
+          <li>Lohan</li>
+          <li>Taurus Geek</li>
+          <li>Yuuko Kitsune</li>
+          <li>PurpleHaze</li>
+        </ul>
       </div>
     </div>
   </section>
@@ -1123,6 +1241,92 @@
       p.style.animationDelay = (Math.random()*-20) + 's';
       petalField.appendChild(p);
     }
+  }
+
+  // vídeo da chegada (BlizzCon): com prefers-reduced-motion não toca sozinho — fica na capa, com controles pra dar play
+  const arrivalVideo = document.querySelector('.bc-video video');
+  if(arrivalVideo && reduce){
+    arrivalVideo.removeAttribute('autoplay');
+    arrivalVideo.pause();
+    arrivalVideo.controls = true;
+  }
+
+  // botão "Comemore com ela" (BlizzCon): explosão de confetes + florzinhas nas cores do site.
+  // O canvas só existe durante a animação; com prefers-reduced-motion cai só um punhado de flores, devagar.
+  const celebrateBtn = document.getElementById('bcCelebrate');
+  if(celebrateBtn){
+    const colors = ['#f4c2da', '#e8a3c0', '#c9a7e8', '#a98bd6', '#d4af6a', '#f0d9a8'];
+    let parts = [], canvas = null, ctx = null, rafId = 0, resetTimer = 0;
+    const btnLabel = celebrateBtn.textContent;
+
+    function ensureCanvas(){
+      if(canvas) return;
+      canvas = document.createElement('canvas');
+      canvas.className = 'bc-confetti';
+      canvas.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(canvas);
+      ctx = canvas.getContext('2d');
+      resizeCanvas();
+    }
+    function resizeCanvas(){
+      if(!canvas) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = innerWidth * dpr; canvas.height = innerHeight * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener('resize', resizeCanvas);
+
+    function burst(){
+      const r = celebrateBtn.getBoundingClientRect();
+      const ox = r.left + r.width / 2, oy = r.top + r.height / 2;
+      const n = reduce ? 10 : 230;
+      for(let i = 0; i < n; i++){
+        const flower = reduce || Math.random() < 0.18;
+        const ang = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.3;
+        const speed = reduce ? 0 : 11 + Math.random() * 16;
+        parts.push({
+          x: reduce ? Math.random() * innerWidth : ox, y: reduce ? -20 - Math.random() * 120 : oy,
+          vx: Math.cos(ang) * speed, vy: reduce ? 2.5 + Math.random() : Math.sin(ang) * speed,
+          rot: Math.random() * Math.PI * 2, vr: (Math.random() - 0.5) * 0.3,
+          w: 9 + Math.random() * 8, h: 5 + Math.random() * 5, size: 18 + Math.random() * 16,
+          color: colors[(Math.random() * colors.length) | 0], flower, flip: Math.random() * Math.PI * 2,
+        });
+      }
+      if(!rafId) rafId = requestAnimationFrame(tick);
+    }
+    let last = 0;
+    function tick(now){
+      // física baseada em tempo (k = 1 a 60 fps), pra animação ter a mesma velocidade em telas de 60/120/144 Hz
+      const k = last ? Math.min((now - last) / 16.67, 3) : 1;
+      last = now;
+      ctx.clearRect(0, 0, innerWidth, innerHeight);
+      parts = parts.filter(p => p.y < innerHeight + 40);
+      const drag = Math.pow(0.985, k);
+      for(const p of parts){
+        if(!reduce){ p.vx *= drag; p.vy = p.vy * drag + 0.2 * k; }
+        p.x += (p.vx + (p.flower ? Math.sin(p.flip) * 0.6 : 0)) * k; p.y += p.vy * k;
+        p.rot += p.vr * k; p.flip += 0.08 * k;
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+        if(p.flower){
+          ctx.font = p.size + 'px serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText('🌸', 0, 0);
+        } else {
+          ctx.scale(1, Math.cos(p.flip)); // efeito de papel girando
+          ctx.fillStyle = p.color; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        }
+        ctx.restore();
+      }
+      if(parts.length){ rafId = requestAnimationFrame(tick); }
+      else { rafId = 0; last = 0; canvas.remove(); canvas = null; ctx = null; }
+    }
+
+    celebrateBtn.addEventListener('click', () => {
+      ensureCanvas();
+      burst();
+      celebrateBtn.textContent = '💜 Obrigada por comemorar!';
+      clearTimeout(resetTimer);
+      resetTimer = setTimeout(() => { celebrateBtn.textContent = btnLabel; }, 3500);
+    });
   }
 
   // menu mobile

@@ -4,14 +4,21 @@ Site estático (HTML/CSS/JS puro), montado a partir do material exportado do pai
 
 ## O que já entrou com dado real
 
-- Bio, trajetória (2013 → 2017 → hoje) e setup completo, extraídos do arquivo de descrições
+- Bio e setup completo, extraídos do arquivo de descrições
+- Trajetória com os marcos de 2013 até hoje (inclui as lives no canal da Blizzard Brasil, os #SabadWow e a BlizzCon 2026, destacada com ponto dourado — classe `tl-highlight`)
 - Links reais: Twitch, Facebook, Instagram, Twitter/X, TikTok, Discord
-- Imagens reais: avatar, banner de perfil e os 6 painéis do canal (pasta `assets/`)
-- Bloco "Apoie o canal" mencionando Nuuvem e Amazon
+- Imagens reais: avatar, banner de perfil e os 8 painéis da Galeria (pasta `assets/`)
+- FlorbelaVerso: fichas da personagem em 7 versões do WoW, via Battle.net API (detalhes abaixo)
+- BlizzCon 2026: bloco de agradecimento com foto de destaque, galeria e vídeo (`assets/blizzcon/`), valor arrecadado, botão "Comemore com ela" (confetes), "Galeria Ilustre" e mural com os nomes da camiseta
+- Lojinha: vitrine manual com 6 produtos e o bloco de pontos da Streamers Club (preços e links copiados à mão — atualizar no `index.html` se mudarem na loja)
+- Bloco "Apoie o canal" mencionando Nuuvem, Amazon e Live Pix
+- Concurso Cultural "Um cantinho aconchegante": encerrado, com os vencedores (fotos em `concurso/`)
 
 ## O que ainda falta
 
 1. **Agenda de lives** — o material não trouxe dias/horários fixos; a seção está marcada como pendente no site
+
+> Fotos da BlizzCon: as originais ficam em `blizzcon2026/` (fora do git). No site vão só as versões tratadas em `assets/blizzcon/` (reduzidas, sem EXIF/GPS). Por falta de autorização, não publicar fotos em que aparecem outras pessoas.
 
 ## Observação sobre o texto de bio
 
@@ -19,7 +26,7 @@ O material original menciona que ela é mãe e cita nomes e idades dos filhos. E
 
 ## Publicar no Netlify
 
-1. Manter `index.html`, `README.md`, `netlify.toml`, a pasta `assets/` e a pasta `netlify/functions/` juntos
+1. Manter `index.html`, `README.md`, `netlify.toml` e as pastas `assets/`, `concurso/` e `netlify/functions/` juntos
 2. Conectar um repositório Git pro deploy automático (necessário pra Netlify Functions funcionarem — o "arrastar pasta" do [app.netlify.com/drop](https://app.netlify.com/drop) não faz deploy de functions)
 3. Configurar as variáveis de ambiente da Twitch (veja a seção abaixo) antes do primeiro deploy
 4. Domínio próprio: o site está em **https://florbelatv.com.br** (as tags de compartilhamento `og:url`, `og:image` e `canonical` no `index.html` já usam esse endereço; se o domínio mudar, atualize-as)
